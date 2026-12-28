@@ -35,9 +35,9 @@ function Fallback() {
 }
 
 const PROJECTS = [
-  { n: '01', name: 'ElectraMan', meta: 'Ecommerce · 2025', href: 'https://abdul-ahad07.github.io/electraman.pk/' },
-  { n: '02', name: 'Mashriq by Ahmad', meta: 'Websites · 2025', href: 'https://abdul-ahad07.github.io/mashriqbyahmad/index.html' },
-  { n: '03', name: 'GenomeLab', meta: 'Tools · 2025', href: 'https://abdul-ahad07.github.io/genomelab.pk/' },
+  { n: '02', name: 'ElectraMan', meta: 'Ecommerce · 2025', href: 'https://abdul-ahad07.github.io/electraman.pk/' },
+  { n: '03', name: 'Mashriq by Ahmad', meta: 'Websites · 2025', href: 'https://abdul-ahad07.github.io/mashriqbyahmad/index.html' },
+  { n: '04', name: 'GenomeLab', meta: 'Tools · 2025', href: 'https://abdul-ahad07.github.io/genomelab.pk/' },
 ];
 
 const SKILLS = [
@@ -168,7 +168,7 @@ export default function App() {
               rel="noopener"
             >
               <span className="featured-badge">NEW</span>
-              <span className="featured-kicker">FLAGSHIP PROJECT</span>
+              <span className="featured-kicker"><i>01</i> FLAGSHIP PROJECT</span>
               <strong>MILI AI</strong>
               <span className="featured-desc">
                 My AI assistant app for Android &amp; Windows — try it live on my site.
