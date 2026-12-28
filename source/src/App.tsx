@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -49,6 +49,19 @@ const SKILLS = [
 
 export default function App() {
   const [webgl] = useState(hasWebGL);
+  const barRef = useRef<HTMLElement>(null);
+
+  /* scroll progress bar */
+  useEffect(() => {
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      if (barRef.current) barRef.current.style.transform = `scaleX(${h > 0 ? Math.min(1, window.scrollY / h) : 0})`;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const [reduce] = useState(
     () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   );
@@ -98,6 +111,10 @@ export default function App() {
       ) : (
         <Fallback />
       )}
+
+      <div className="progress" aria-hidden="true">
+        <i ref={barRef} />
+      </div>
 
       <header className="nav">
         <a className="brand" href="#top">ABDUL AHAD</a>
