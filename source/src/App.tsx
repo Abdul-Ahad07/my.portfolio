@@ -51,6 +51,19 @@ export default function App() {
   const [webgl] = useState(hasWebGL);
   const barRef = useRef<HTMLElement>(null);
 
+  /* visit counter (pure JS, localStorage) — counts every visit, highlights 2nd+ */
+  const [visits, setVisits] = useState(0);
+  useEffect(() => {
+    try {
+      const key = 'office_visits';
+      const n = parseInt(localStorage.getItem(key) || '0', 10) + 1;
+      localStorage.setItem(key, String(n));
+      setVisits(n);
+    } catch {
+      /* storage blocked — ignore */
+    }
+  }, []);
+
   /* scroll progress bar */
   useEffect(() => {
     const onScroll = () => {
@@ -123,6 +136,11 @@ export default function App() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
         </nav>
+        {visits > 0 && (
+          <span className={'visit-badge' + (visits >= 2 ? ' back' : '')} title="Your visits on this device">
+            {visits >= 2 ? 'WELCOME BACK · VISIT ' + String(visits).padStart(2, '0') : 'VISIT 01'}
+          </span>
+        )}
       </header>
 
       <main id="top">

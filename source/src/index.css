@@ -270,3 +270,26 @@ h2{
   .featured-desc{font-size:12.5px}
   .featured-cta{padding:9px 15px;font-size:11px}
 }
+
+/* ---------- visit counter badge ---------- */
+.visit-badge{
+  position:fixed;left:50%;top:14px;transform:translateX(-50%);
+  z-index:12;
+  padding:6px 12px;border-radius:99px;
+  border:1px solid var(--line);
+  background:rgba(5,6,15,.7);
+  font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);
+  backdrop-filter:blur(6px);
+  pointer-events:none;
+}
+.visit-badge.back{
+  color:var(--cyan);
+  border-color:rgba(25,211,255,.5);
+  box-shadow:0 0 18px rgba(25,211,255,.35);
+  animation:badge-in .5s ease both;
+}
+@keyframes badge-in{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+@media (max-width:767px){
+  .visit-badge{top:56px;font-size:9px;padding:5px 10px}
+}
