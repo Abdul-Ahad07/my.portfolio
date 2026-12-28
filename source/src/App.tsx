@@ -122,9 +122,6 @@ export default function App() {
           <a href="#work">Work</a>
           <a href="#skills">Skills</a>
           <a href="#contact">Contact</a>
-          <a className="ext" href="https://abdul-ahad07.github.io/" target="_blank" rel="noopener">
-            MILI AI ↗
-          </a>
         </nav>
       </header>
 
@@ -148,9 +145,6 @@ export default function App() {
             </p>
             <div className="row">
               <a className="btn primary" href="#work">See my work ↓</a>
-              <a className="btn" href="https://abdul-ahad07.github.io/" target="_blank" rel="noopener">
-                MILI AI ↗
-              </a>
             </div>
           </motion.div>
         </section>
@@ -166,6 +160,24 @@ export default function App() {
           >
             <p className="eyebrow">01 — WORK</p>
             <h2>Work that speaks.</h2>
+
+            <a
+              className="featured"
+              href="https://abdul-ahad07.github.io/"
+              target="_blank"
+              rel="noopener"
+            >
+              <span className="featured-badge">NEW</span>
+              <span className="featured-kicker">FLAGSHIP PROJECT</span>
+              <strong>MILI AI</strong>
+              <span className="featured-desc">
+                My AI assistant app for Android &amp; Windows — try it live on my site.
+              </span>
+              <span className="featured-cta">
+                Open MILI AI <b>↗</b>
+              </span>
+            </a>
+
             <ul className="list">
               {PROJECTS.map((p) => (
                 <li key={p.name}>
@@ -253,12 +265,6 @@ export default function App() {
                 Email ↗
               </a>
             </div>
-            <p className="more">
-              More of my work:{' '}
-              <a href="https://abdul-ahad07.github.io/" target="_blank" rel="noopener">
-                MILI AI — abdul-ahad07.github.io ↗
-              </a>
-            </p>
           </motion.div>
         </section>
 
@@ -267,7 +273,6 @@ export default function App() {
           <span className="links">
             <a href="mailto:abdulahad6217647@gmail.com">Email</a>
             <a href="https://wa.me/923144005234" target="_blank" rel="noopener">WhatsApp</a>
-            <a href="https://abdul-ahad07.github.io/" target="_blank" rel="noopener">MILI AI ↗</a>
           </span>
         </footer>
       </main>
